@@ -1,0 +1,44 @@
+{
+  "en": {
+    "title": "Snakebite Emergency First Aid",
+    "language": "en-IN",
+    "emergency_message": "Call 112 in India and arrange urgent medical care. Do not wait for snake identification.",
+    "dos": [
+      "Move safely away from the snake.",
+      "Keep the patient calm and still.",
+      "Support the bitten limb and minimize movement.",
+      "Gently remove tight jewellery and clothing.",
+      "Arrange immediate transport to a healthcare facility.",
+      "Monitor breathing and follow emergency operator instructions."
+    ],
+    "donts": [
+      "Do not apply a tight tourniquet.",
+      "Do not cut the wound or suck out venom.",
+      "Do not apply ice or herbal remedies.",
+      "Do not attempt to catch or approach the snake.",
+      "Do not allow the patient to walk unnecessarily.",
+      "Do not delay treatment even if symptoms are absent."
+    ]
+  },
+  "hi": {
+    "title": "साँप काटने पर प्राथमिक उपचार",
+    "language": "hi-IN",
+    "emergency_message": "112 पर कॉल करें और तुरंत चिकित्सा सहायता प्राप्त करें। साँप की पहचान होने का इंतजार न करें।",
+    "dos": [
+      "साँप से सुरक्षित दूरी बनाएं।",
+      "मरीज को शांत और स्थिर रखें।",
+      "काटे गए अंग को सहारा दें और हिलने से बचाएं।",
+      "तंग कपड़े और गहने धीरे से हटाएं।",
+      "मरीज को तुरंत अस्पताल ले जाने की व्यवस्था करें।",
+      "साँस पर ध्यान दें और आपातकालीन सेवा के निर्देश मानें।"
+    ],
+    "donts": [
+      "कसकर रस्सी या पट्टी न बांधें।",
+      "घाव को न काटें और जहर चूसने की कोशिश न करें।",
+      "बर्फ या घरेलू उपचार का उपयोग न करें।",
+      "साँप को पकड़ने या उसके पास जाने की कोशिश न करें।",
+      "मरीज को अनावश्यक रूप से चलने न दें।",
+      "लक्षण न होने पर भी इलाज में देरी न करें।"
+    ]
+  }
+}

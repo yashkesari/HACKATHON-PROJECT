@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SnakeResQ Report Test</title>
+</head>
+<body>
+
+    <h1>SnakeResQ AI</h1>
+    <h2>Emergency Report Testing</h2>
+
+    <p>Fictional demonstration data only.</p>
+
+    <button onclick="generateTestReport()">
+        Generate Report
+    </button>
+
+    <button onclick="copyEmergencyReport(currentReport)"
+            id="copyButton" disabled>
+        Copy Report
+    </button>
+
+    <button onclick="shareEmergencyReport(currentReport)"
+            id="shareButton" disabled>
+        Share Report
+    </button>
+
+    <pre id="reportOutput"></pre>
+
+    <script src="/static/js/report_share.js"></script>
+
+    <script>
+
+        let currentReport = null;
+
+        async function generateTestReport() {
+
+            try {
+
+                const response = await fetch("/api/report", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        patient_name: "Demo Patient",
+                        age: 25,
+                        bite_site: "Left ankle",
+                        symptoms: ["Swelling", "Pain"],
+                        location: {
+                            latitude: 23.0,
+                            longitude: 76.0
+                        }
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.ok) {
+                    throw new Error("Report generation failed");
+                }
+
+                currentReport = result.report;
+
+                document.getElementById("reportOutput").textContent =
+                    formatEmergencyReport(currentReport);
+
+                document.getElementById("copyButton").disabled = false;
+                document.getElementById("shareButton").disabled = false;
+
+            } catch (error) {
+
+                alert(error.message);
+            }
+        }
+
+    </script>
+
+</body>
+</html>

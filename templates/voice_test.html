@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SnakeResQ Voice Test</title>
+</head>
+
+<body>
+
+    <h1>SnakeResQ AI</h1>
+
+    <h2>Voice Assistance Testing</h2>
+
+    <p>Educational prototype — not a clinical system.</p>
+
+    <button onclick="speakFirstAid('en')">
+        Listen in English
+    </button>
+
+    <button onclick="speakFirstAid('hi')">
+        हिन्दी में सुनें
+    </button>
+
+    <button onclick="stopVoice()">
+        Stop Audio
+    </button>
+
+    <p>
+        <a href="/api/first-aid?lang=en">
+            Read English instructions
+        </a>
+    </p>
+
+    <p>
+        <a href="/api/first-aid?lang=hi">
+            हिन्दी निर्देश पढ़ें
+        </a>
+    </p>
+
+    <script src="/static/js/voice.js"></script>
+
+</body>
+</html>
