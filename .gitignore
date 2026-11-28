@@ -1,0 +1,76 @@
+# Secrets: never force-add these. Examples must contain placeholders only.
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+credentials.*.json
+service-account*.json
+service_account*.json
+secrets.json
+secrets.yaml
+secrets.yml
+secrets.toml
+.aws/
+.ssh/
+.secrets/
+
+# Dependencies and Python environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Generated output and caches; keep dependency manifests and lockfiles tracked.
+dist/
+build/
+.next/
+coverage/
+htmlcov/
+.coverage
+.cache/
+*.log
+logs/
+
+# Local database contents and exports (schema/migration .sql files stay tracked)
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.sql.gz
+database/backups/
+database/dumps/
+
+# Large local ML artifacts; source and small synthetic fixtures stay tracked.
+machine-learning/data/
+machine-learning/datasets/
+machine-learning/models/
+machine-learning/checkpoints/
+machine-learning/runs/
+machine-learning/wandb/
+
+# Machine-specific files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
