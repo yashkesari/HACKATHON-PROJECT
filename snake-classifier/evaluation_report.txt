@@ -1,0 +1,21 @@
+Test accuracy: 0.7669
+
+                    precision    recall  f1-score   support
+
+      Banded Racer       0.67      0.67      0.67         6
+Checkered Keelback       0.80      0.87      0.83        23
+      Common Krait       0.77      0.89      0.83        19
+  Common Rat Snake       0.76      0.73      0.74        22
+   Common Sand Boa       0.80      0.73      0.76        11
+    Common Trinket       0.86      0.75      0.80         8
+   Green Tree Vine       1.00      1.00      1.00         3
+Indian Rock Python       0.77      0.77      0.77        22
+        King Cobra       0.65      0.95      0.77        21
+    Monocled Cobra       0.57      0.52      0.55        23
+   Russell's Viper       0.82      0.80      0.81        35
+  Saw-scaled Viper       0.87      0.77      0.82        35
+  Spectacled Cobra       0.79      0.68      0.73        38
+
+          accuracy                           0.77       266
+         macro avg       0.78      0.78      0.78       266
+      weighted avg       0.77      0.77      0.77       266
