@@ -4,28 +4,46 @@ from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
 from dotenv import load_dotenv
-from services.report import generate_report
 
-
-# Load environment variables
 load_dotenv()
 
-# Initialize Flask application
+# Import team modules
+from services.report import generate_report
+from services.local_classifier import classifier_bp
+from services.assessment import assessment_bp
+from services.translator import translator_bp
+
+
+# Initialize Flask
 app = Flask(__name__)
 
-# Application configuration
+BASE_DIR = Path(__file__).resolve().parent
+
+# Configuration
 app.config["DEMO_MODE"] = (
     os.getenv("DEMO_MODE", "true").lower() == "true"
 )
 
+app.config["AI_MODE"] = (
+    os.getenv("AI_MODE", "mock").lower()
+)
+
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 
-# Project base directory
-BASE_DIR = Path(__file__).resolve().parent
+app.json.ensure_ascii = False
 
 
 # ==========================================
-# 1. HOME PAGE
+# REGISTER TEAM MODULES
+# ==========================================
+
+app.register_blueprint(classifier_bp)
+app.register_blueprint(assessment_bp)
+app.register_blueprint(translator_bp)
+
+
+# ==========================================
+# HOME PAGE
 # ==========================================
 
 @app.route("/")
@@ -34,43 +52,55 @@ def home():
 
 
 # ==========================================
-# 2. BACKEND HEALTH CHECK
+# BACKEND HEALTH CHECK
 # ==========================================
 
-@app.route("/api/health", methods=["GET"])
+@app.route("/api/health")
 def health():
+
     return jsonify({
         "ok": True,
         "project": "SnakeResQ AI",
         "message": "Backend is running successfully",
-        "version": "1.0.0"
+        "version": "2.0.0",
+        "registered_modules": {
+            "classifier": True,
+            "assessment": True,
+            "translation": True,
+            "first_aid": True,
+            "report": True
+        }
     })
 
 
 # ==========================================
-# 3. APPLICATION CONFIGURATION
+# APPLICATION CONFIGURATION
 # ==========================================
 
-@app.route("/api/config", methods=["GET"])
+@app.route("/api/config")
 def config():
+
     return jsonify({
         "ok": True,
         "demo_mode": app.config["DEMO_MODE"],
+        "ai_mode": app.config["AI_MODE"],
+        "classifier_mode": "local",
         "emergency_number": "112",
         "supported_languages": ["en", "hi"]
     })
 
 
 # ==========================================
-# 4. BILINGUAL FIRST-AID API
+# BILINGUAL FIRST-AID API
 # ==========================================
 
-@app.route("/api/first-aid", methods=["GET"])
+@app.route("/api/first-aid")
 def first_aid():
 
     language = request.args.get("lang", "en")
 
     if language not in ["en", "hi"]:
+
         return jsonify({
             "ok": False,
             "error": "Unsupported language"
@@ -79,6 +109,7 @@ def first_aid():
     file_path = BASE_DIR / "data" / "first_aid.json"
 
     try:
+
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
 
@@ -89,6 +120,7 @@ def first_aid():
         })
 
     except (OSError, ValueError, KeyError):
+
         return jsonify({
             "ok": False,
             "error": "First-aid content unavailable"
@@ -96,16 +128,17 @@ def first_aid():
 
 
 # ==========================================
-# 5. VOICE ASSISTANCE TEST PAGE
+# VOICE TESTING PAGE
 # ==========================================
 
 @app.route("/voice-test")
 def voice_test():
+
     return render_template("voice_test.html")
 
 
 # ==========================================
-# 6. EMERGENCY PATIENT REPORT API
+# EMERGENCY REPORT API
 # ==========================================
 
 @app.route("/api/report", methods=["POST"])
@@ -114,12 +147,14 @@ def create_report():
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
+
         return jsonify({
             "ok": False,
             "error": "Invalid or missing JSON data"
         }), 400
 
     try:
+
         report = generate_report(data)
 
         return jsonify({
@@ -128,6 +163,7 @@ def create_report():
         }), 200
 
     except ValueError as error:
+
         return jsonify({
             "ok": False,
             "error": str(error)
@@ -135,11 +171,12 @@ def create_report():
 
 
 # ==========================================
-# 7. OVERSIZED UPLOAD ERROR HANDLER
+# FILE SIZE ERROR HANDLER
 # ==========================================
 
 @app.errorhandler(413)
 def file_too_large(error):
+
     return jsonify({
         "ok": False,
         "error": "Uploaded file is too large"
@@ -148,10 +185,10 @@ def file_too_large(error):
 
 # ==========================================
 # START FLASK SERVER
-# KEEP THIS BLOCK AT THE BOTTOM
 # ==========================================
 
 if __name__ == "__main__":
+
     app.run(
         host="127.0.0.1",
         port=5000,
