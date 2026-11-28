@@ -4,6 +4,8 @@ from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
 from dotenv import load_dotenv
+from services.report import generate_report
+
 
 # Load environment variables
 load_dotenv()
@@ -103,7 +105,37 @@ def voice_test():
 
 
 # ==========================================
-# 6. OVERSIZED UPLOAD ERROR HANDLER
+# 6. EMERGENCY PATIENT REPORT API
+# ==========================================
+
+@app.route("/api/report", methods=["POST"])
+def create_report():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "ok": False,
+            "error": "Invalid or missing JSON data"
+        }), 400
+
+    try:
+        report = generate_report(data)
+
+        return jsonify({
+            "ok": True,
+            "report": report
+        }), 200
+
+    except ValueError as error:
+        return jsonify({
+            "ok": False,
+            "error": str(error)
+        }), 400
+
+
+# ==========================================
+# 7. OVERSIZED UPLOAD ERROR HANDLER
 # ==========================================
 
 @app.errorhandler(413)
