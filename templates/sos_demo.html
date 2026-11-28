@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnakeResQ — SOS & Location Demo</title>
+  <style>
+    body{font:16px system-ui,sans-serif;max-width:680px;margin:32px auto;padding:0 16px;color:#18212b}
+    .panel{border:1px solid #d6dde5;border-radius:14px;padding:20px;margin:16px 0}
+    button{border:0;border-radius:10px;padding:14px 18px;font-weight:700;cursor:pointer}
+    #sos{background:#b91c1c;color:white;font-size:1.2rem;width:100%}
+    #locate{background:#e5edf7;color:#123}
+    #status{white-space:pre-wrap;line-height:1.5}.warning{color:#9b1c1c;font-weight:650}
+    a{overflow-wrap:anywhere}
+  </style>
+</head>
+<body data-demo-mode="{{ 'true' if demo_mode else 'false' }}">
+  <h1>SnakeResQ SOS & Location</h1>
+  <p class="warning">Prototype only. This page does not dispatch an ambulance or notify a hospital.</p>
+  <div class="panel">
+    <p><strong>Emergency?</strong> Do not wait for GPS or snake identification before seeking medical care.</p>
+    <button id="sos" type="button">SOS — Emergency help</button>
+    <p id="mode"></p>
+  </div>
+  <div class="panel">
+    <h2>Location & nearby hospitals</h2>
+    <button id="locate" type="button">Capture my GPS location</button>
+    <p id="status" aria-live="polite">Location has not been requested.</p>
+    <p id="maps"></p>
+  </div>
+  <script src="{{ url_for('static', filename='sos.js') }}" defer></script>
+</body></html>
