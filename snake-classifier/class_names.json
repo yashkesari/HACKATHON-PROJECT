@@ -1,0 +1,91 @@
+{
+    "model_name": "Indian Snake Classifier",
+    "architecture": "EfficientNetB0",
+    "image_size": [
+        224,
+        224
+    ],
+    "num_classes": 13,
+    "test_accuracy": 0.7669172883033752,
+    "clinical_use": false,
+    "classes": [
+        {
+            "index": 0,
+            "name": "Banded Racer",
+            "dataset_category": "Non-Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 1,
+            "name": "Checkered Keelback",
+            "dataset_category": "Non-Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 2,
+            "name": "Common Krait",
+            "dataset_category": "Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 3,
+            "name": "Common Rat Snake",
+            "dataset_category": "Non-Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 4,
+            "name": "Common Sand Boa",
+            "dataset_category": "Non-Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 5,
+            "name": "Common Trinket",
+            "dataset_category": "Non-Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 6,
+            "name": "Green Tree Vine",
+            "dataset_category": "Non-Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 7,
+            "name": "Indian Rock Python",
+            "dataset_category": "Non-Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 8,
+            "name": "King Cobra",
+            "dataset_category": "Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 9,
+            "name": "Monocled Cobra",
+            "dataset_category": "Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 10,
+            "name": "Russell's Viper",
+            "dataset_category": "Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 11,
+            "name": "Saw-scaled Viper",
+            "dataset_category": "Venomous",
+            "venom_status_verified": false
+        },
+        {
+            "index": 12,
+            "name": "Spectacled Cobra",
+            "dataset_category": "Venomous",
+            "venom_status_verified": false
+        }
+    ]
+}
