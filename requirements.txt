@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 Flask
 Pillow
 python-dotenv
 openai
 pytest
+=======
+Flask>=3.0,<4
+python-dotenv>=1,<2
+pytest>=8,<10
+>>>>>>> fc45abd (Add Emergency SOS and location module)

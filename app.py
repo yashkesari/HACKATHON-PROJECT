@@ -1,31 +1,46 @@
+
 import json
 import os
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
 from dotenv import load_dotenv
+
 from services.report import generate_report
+from services.emergency import emergency_bp
 
 
-# Load environment variables
+# ==========================================
+# 1. LOAD ENVIRONMENT VARIABLES
+# ==========================================
+
 load_dotenv()
 
-# Initialize Flask application
+
+# ==========================================
+# 2. INITIALIZE FLASK APPLICATION
+# ==========================================
+
 app = Flask(__name__)
 
-# Application configuration
+BASE_DIR = Path(__file__).resolve().parent
+
 app.config["DEMO_MODE"] = (
     os.getenv("DEMO_MODE", "true").lower() == "true"
 )
 
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 
-# Project base directory
-BASE_DIR = Path(__file__).resolve().parent
+
+# ==========================================
+# 3. REGISTER EMERGENCY SOS BLUEPRINT
+# ==========================================
+
+app.register_blueprint(emergency_bp)
 
 
 # ==========================================
-# 1. HOME PAGE
+# 4. HOME PAGE
 # ==========================================
 
 @app.route("/")
@@ -34,7 +49,7 @@ def home():
 
 
 # ==========================================
-# 2. BACKEND HEALTH CHECK
+# 5. BACKEND HEALTH CHECK
 # ==========================================
 
 @app.route("/api/health", methods=["GET"])
@@ -48,7 +63,7 @@ def health():
 
 
 # ==========================================
-# 3. APPLICATION CONFIGURATION
+# 6. APPLICATION CONFIGURATION
 # ==========================================
 
 @app.route("/api/config", methods=["GET"])
@@ -62,7 +77,7 @@ def config():
 
 
 # ==========================================
-# 4. BILINGUAL FIRST-AID API
+# 7. BILINGUAL FIRST-AID API
 # ==========================================
 
 @app.route("/api/first-aid", methods=["GET"])
@@ -96,7 +111,7 @@ def first_aid():
 
 
 # ==========================================
-# 5. VOICE ASSISTANCE TEST PAGE
+# 8. VOICE ASSISTANCE TEST PAGE
 # ==========================================
 
 @app.route("/voice-test")
@@ -105,7 +120,7 @@ def voice_test():
 
 
 # ==========================================
-# 6. EMERGENCY PATIENT REPORT API
+# 9. EMERGENCY PATIENT REPORT API
 # ==========================================
 
 @app.route("/api/report", methods=["POST"])
@@ -135,7 +150,7 @@ def create_report():
 
 
 # ==========================================
-# 7. OVERSIZED UPLOAD ERROR HANDLER
+# 10. OVERSIZED UPLOAD ERROR HANDLER
 # ==========================================
 
 @app.errorhandler(413)
@@ -147,8 +162,7 @@ def file_too_large(error):
 
 
 # ==========================================
-# START FLASK SERVER
-# KEEP THIS BLOCK AT THE BOTTOM
+# 11. START FLASK SERVER
 # ==========================================
 
 if __name__ == "__main__":
