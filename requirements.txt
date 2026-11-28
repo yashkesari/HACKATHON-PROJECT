@@ -1,7 +1,7 @@
-flask
-python-dotenv
-pillow
+Flask>=3.0,<4
+python-dotenv>=1,<2
+Pillow
 openai
-pytest
+pytest>=8,<10
 tensorflow==2.21.0
 numpy==2.1.3
