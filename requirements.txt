@@ -1,5 +1,7 @@
-Flask
-Pillow
+flask
 python-dotenv
+pillow
 openai
 pytest
+tensorflow==2.21.0
+numpy==2.1.3
