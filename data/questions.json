@@ -1,0 +1,16 @@
+{
+  "title": "Snakebite observations (no-photo mode)",
+  "instruction": "Do not approach, search for, catch or handle the snake. Skip anything you do not know. Do not delay emergency transport to answer.",
+  "questions": [
+    {"key":"colour","label":"What colour do you remember?","type":"text","placeholder":"e.g. dark brown, black, green, unknown"},
+    {"key":"pattern","label":"Did you notice a pattern?","type":"text","placeholder":"e.g. bands, spots, plain, unknown"},
+    {"key":"length","label":"Approximate length or body shape?","type":"text"},
+    {"key":"head_shape","label":"Any remembered head shape?","type":"text"},
+    {"key":"hood_seen","label":"Was a hood seen?","type":"text","placeholder":"yes / no / unknown"},
+    {"key":"location","label":"Where did the bite happen?","type":"text","placeholder":"village, district, field, house; avoid exact public personal details"},
+    {"key":"bite_time","label":"When did the bite happen?","type":"text","placeholder":"e.g. about 20 minutes ago"},
+    {"key":"bite_site","label":"Where on the body was the bite?","type":"text"},
+    {"key":"symptoms","label":"What symptoms are present?","type":"text","placeholder":"Report only what you observe; include breathing, consciousness, vision, bleeding or swelling changes"},
+    {"key":"other_observations","label":"Anything else observed?","type":"text"}
+  ]
+}
